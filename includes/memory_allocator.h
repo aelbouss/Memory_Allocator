@@ -5,15 +5,18 @@
 # include <stdlib.h>
 # include <unistd.h>
 
-typedef struct memoryUnit
+typedef struct  metadata
 {
     int             size;
     struct block    *next;
-}                   MemoryUnit;
+    short           is_free;
+    void            *data;
+}               Metadata;
 
-# define BLOCK_SIZE   sizeof(MemoryUnit);
+# define METADATA_SIZE   sizeof(Metadata)
 
 void    *mem_alloc(size_t size);
+void    mem_releaser(void *mem);
 
 
 # endif

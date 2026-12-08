@@ -9,6 +9,7 @@ int main(void)
     p[2] = 'a';
     p[3] = 's';
     p[4] = '\0';
-    printf("%s",p);
+    printf("%s\n",p);
+    mem_releaser(p);
     return (0);
 }
