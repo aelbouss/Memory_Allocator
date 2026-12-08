@@ -1,0 +1,17 @@
+CompileFlags:
+  Add:
+    - -Iincludes
+    - -Wall
+    - -Wextra
+    - -Werror
+
+Diagnostics:
+  UnusedIncludes: None
+  MissingIncludes: None
+
+---
+If:
+  PathMatch: .*\.h$
+CompileFlags:
+  Add:
+    - -xc-header

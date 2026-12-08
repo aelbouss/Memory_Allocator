@@ -1,6 +1,6 @@
 CC = cc
 RM = rm -rf 
-CFLAGS = -Wall -Werror -Wextra
+CFLAGS = -Wall -Werror -Wextra -Iincludes
 TARGET = Memory_Alloc
 OBJ_DIR = obj
 SRC_DIR = src
