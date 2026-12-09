@@ -8,15 +8,16 @@
 typedef struct  metadata
 {
     int             size;
-    struct block    *next;
+    struct metadata    *next;
     short           is_free;
     void            *data;
 }               Metadata;
 
 # define METADATA_SIZE   sizeof(Metadata)
+extern Metadata     * memory_arena ;
 
-void    *mem_alloc(size_t size);
+void    *mem_alloc(int size);
 void    mem_releaser(void *mem);
-
+void    *search_in_arena(int size);
 
 # endif

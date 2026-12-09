@@ -1,10 +1,34 @@
 # include "../includes/memory_allocator.h"
 
-Metadata    *released_list = NULL;
+Metadata     * memory_arena = NULL;
 
-void    *mem_alloc(size_t size)
+void    *search_in_arena(int size)
+{
+    Metadata    *start = NULL;
+
+    start = memory_arena ;
+    while (start)
+    {
+        if ((start->size >= size) && (start->is_free == 1))
+        {
+            start->is_free = 0;
+            void    *mem = (start + 1);
+            // the memory after it becomes freed must be out of arena
+            if (memory_arena == NULL)
+                    printf("The Arena is empty\n");
+            return mem; 
+        }
+        start = start->next;
+    }
+    return NULL ;
+}
+
+
+
+void    *mem_alloc(int size)
 {
     static int  First_Allocation = 0;
+    void *mem = NULL;
 
     if (size <= 0)
         return (NULL);
@@ -24,10 +48,20 @@ void    *mem_alloc(size_t size)
     }
     else 
     {
-        printf("not the first call");
-        return (NULL);
+        /* search first the arena pool */
+        mem = search_in_arena(size);
+        if (!mem)
+        {
+           /* demande memory from the client */ 
+            mem = sbrk(size);
+            Metadata *block = (Metadata *)mem;
+            block->size = size ;
+            block->is_free = 0;
+            block->next = NULL;
+            return (block + 1);
+        }
     }
-
-    // track the first call
+    printf("The Memory Has Taken From The Arena");
+    return (mem);
 }
 
