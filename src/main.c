@@ -3,13 +3,19 @@
 
 int main(void)
 {
-    char    *p = (char *)mem_alloc(5);
-    p[0] = 'a';
-    p[1] = 'n';
-    p[2] = 'a';
-    p[3] = 's';
-    p[4] = '\0';
-    printf("%s\n",p);
-    mem_releaser(p);
+     int   *p = (int *)mem_alloc(5 * sizeof(int));
+   
+    if  (!p)
+            return (1);
+    p[0] = 1337; 
+    p[1] = 1337; 
+    p[2] = 1337; 
+    p[3] = 1337; 
+    p[4] = 1337;
+    for (int i = 0; i <  5 ; i++)
+        printf("%d ", p[i]);
+    printf("\n");
+
+    p = (int *)mem_alloc(5 * sizeof(int));
     return (0);
 }
