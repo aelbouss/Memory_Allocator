@@ -1,4 +1,5 @@
 # include "../includes/memory_allocator.h"
+#include <unistd.h>
 
 Metadata     * memory_arena = NULL;
 
@@ -33,12 +34,12 @@ void    *mem_alloc(int size)
     if (size <= 0)
         return (NULL);
 
+    size = (size + METADATA_SIZE + 15) &~ 15 ; // memory alignment
     if (First_Allocation == 0)
     {
-        void    *memory = sbrk(size);
-        if(memory == (void *) -1)
-                return (NULL);
-        void    *new_block = sbrk(size + METADATA_SIZE);
+        void    *new_block = sbrk(size);
+        if (new_block == (void *) -1)
+            return (NULL);
         Metadata *meta = (Metadata *)new_block;
         meta->size = size;
         meta->is_free = 0;
@@ -54,6 +55,8 @@ void    *mem_alloc(int size)
         {
            /* demande memory from the client */ 
             mem = sbrk(size);
+            if (mem == (void *)-1)
+                    return (NULL);
             Metadata *block = (Metadata *)mem;
             block->size = size ;
             block->is_free = 0;
